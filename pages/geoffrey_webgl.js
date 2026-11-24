@@ -29,22 +29,49 @@ function main() {
     drawGeoffrey(gl, program, params);
 }
 
-function compileShader(gl, id) {
-    var script = document.getElementById(id);
-    var type = (script.type === "x-shader/x-fragment") ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER;
+var vertexShaderSource = `
+attribute vec2 aPosition;
+void main(void) {
+    gl_Position = vec4(aPosition, 0.0, 1.0);
+}
+`;
+
+var fragmentShaderSource = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform float uWidth;
+const float minValue = -0.2;
+const float maxValue = 1.2;
+// https://twitter.com/Donzanoid/status/903424376707657730
+vec3 Geoffrey(float t) {
+    vec3 r = t * 2.1 - vec3(1.8, 1.14, 0.3);
+    return 1.0 - r * r;
+}
+void main(void) {
+    // geoffrey.js と同じく、画素の左端 x を使う
+    float x = floor(gl_FragCoord.x);
+    float l = x / uWidth * (maxValue - minValue) + minValue;
+    gl_FragColor = vec4(clamp(Geoffrey(l), 0.0, 1.0), 1.0);
+}
+`;
+
+function compileShader(gl, type, source) {
     var shader = gl.createShader(type);
-    gl.shaderSource(shader, script.textContent);
+    gl.shaderSource(shader, source);
     gl.compileShader(shader);
     if (! gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        console.error(id + ": " + gl.getShaderInfoLog(shader));
+        console.error(gl.getShaderInfoLog(shader));
         return null;
     }
     return shader;
 }
 
 function initProgram(gl) {
-    var vs = compileShader(gl, "shader-vs");
-    var fs = compileShader(gl, "shader-fs");
+    var vs = compileShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+    var fs = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
     if (! vs || ! fs) {
         return null;
     }
