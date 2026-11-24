@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="Copyright &copy; 2017/06/04- yoya@awm.jp . All Rights Reserved.">
+  <meta charset="utf-8">
+  <title> Thinning </title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../soft.css">
+<script src="../lib/page.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="controlPanel">
+      <div style="display:flex">
+	<div>
+	  Thinning Method:  <br />
+          <select id="methodSelect" data-bind="method" size="2">
+            <option value="tamura" selected> Tamura (田村) </option>
+            <option value="zhangSuen"> Zhang-Suen </option>
+          </select>
+	</div>
+	<div>
+	  Foreground:  <br />
+          <select id="foregroundSelect" data-bind="foreground" size="2">
+            <option value="black" selected> 黒い線 </option>
+            <option value="white"> 白い線 </option>
+          </select>
+	</div>
+	<div>
+	  <label class="param"><span class="name">threshold</span><input id="thresholdRange" data-bind="threshold" type="range" min="1" max="255" step="1" value="128"><input type="text" id="thresholdText" data-bind="threshold" size="4"></label>
+	  <label class="param"><span class="name">maxWidthHeight</span><input id="maxWidthHeightRange" data-bind="maxWidthHeight" type="range" min="16" max="2048" step="1" value="320"><input type="text" id="maxWidthHeightText" data-bind="maxWidthHeight" size="5"></label>
+	  <span id="iterationText"> </span>
+	</div>
+      </div>
+    </div>
+  </div>
+  <div style="clear:both">
+    <canvas id="srcCanvas" class="borderRed" width=200 height=200> srcCanvas </canvas>
+    <canvas id="dstCanvas" class="borderBlue" width=200 height=200> dstCanvas </canvas>
+  </div>
+  <p> 灰色は削った画素、残った線が細線化の結果です。 </p>
+  <script type="text/javascript" src="../lib/drop.js"> </script>
+  <script type="text/javascript" src="../lib/bind.js"> </script>
+  <script type="text/javascript" src="../lib/canvas.js"> </script>
+  <script type="text/javascript" src="../lib/loading.js"> </script>
+  <script type="text/javascript" src="../lib/worker.js"> </script>
+  <script type="text/javascript" src="thinning.js"> </script>
+</body>
+</html>
