@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="Copyright &copy; 2018/08/23- yoya@awm.jp . All Rights Reserved.">
+  <meta charset="utf-8">
+  <title> Sin </title>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="../soft.css">
+<script src="../lib/page.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="controlPanel">
+      <div style="display:flex">
+	<div>
+	  Direction:  <br />
+          <select id="directionSelect" data-bind="direction" size="3">
+            <option value="both" selected> 縦横 </option>
+            <option value="vertical"> 縦方向 (横縞) </option>
+            <option value="horizontal"> 横方向 (縦縞) </option>
+          </select>
+	</div>
+	<div>
+	  <label class="param"><span class="name">period</span><input id="periodRange" data-bind="period" type="range" min="2" max="64" step="0.5" value="3"><input type="text" id="periodText" data-bind="period" size="4"></label>
+	  <label class="param"><span class="name">depth</span><input id="depthRange" data-bind="depth" type="range" min="0" max="1" step="0.01" value="0.5"><input type="text" id="depthText" data-bind="depth" size="4"></label>
+	  <label class="param"><span class="name">maxWidthHeight</span><input id="maxWidthHeightRange" data-bind="maxWidthHeight" type="range" min="16" max="2048" step="1" value="640"><input type="text" id="maxWidthHeightText" data-bind="maxWidthHeight" size="5"></label>
+	</div>
+      </div>
+    </div>
+  </div>
+  <div style="clear:both">
+    <canvas id="srcCanvas" class="borderRed" width=200 height=200> srcCanvas </canvas>
+    <canvas id="dstCanvas" class="borderBlue" width=200 height=200> dstCanvas </canvas>
+  </div>
+  <p> 縦方向は R/G/B の位相を 120° ずつずらし、横方向は 3 色とも同じ位相で、sin 波の明暗をかけます。period は 1 周期の画素数、depth は暗くする最大の割合です。 </p>
+  <script type="text/javascript" src="../lib/drop.js"> </script>
+  <script type="text/javascript" src="../lib/bind.js"> </script>
+  <script type="text/javascript" src="../lib/canvas.js"> </script>
+  <script type="text/javascript" src="sin.js"> </script>
+</body>
+</html>
